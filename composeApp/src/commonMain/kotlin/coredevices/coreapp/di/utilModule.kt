@@ -11,7 +11,6 @@ import coredevices.analytics.HeartbeatMetricsSource
 import coredevices.analytics.RealCoreAnalytics
 import coredevices.api.EngDashOtaApi
 import coredevices.api.EngDashOtaApiImpl
-import coredevices.api.WisprFlowAuth
 import coredevices.coreapp.CommonAppDelegate
 import coredevices.coreapp.plugins.AppstorePluginStore
 import coredevices.pebble.config.ConfigPageClosedListener
@@ -46,9 +45,9 @@ import coredevices.util.transcription.CactusTranscriptionService
 import coredevices.util.transcription.HybridTranscriptionService
 import coredevices.util.transcription.KirinkiTranscriptionService
 import coredevices.util.transcription.LocalTranscriptionService
+import coredevices.util.transcription.OpenAITranscriptionService
 import coredevices.util.transcription.PlatformSpeechRecognizer
 import coredevices.util.transcription.TranscriptionService
-import coredevices.util.transcription.WisprFlowRESTTranscriptionService
 import dev.gitlive.firebase.Firebase
 import dev.gitlive.firebase.firestore.FirebaseFirestore
 import dev.gitlive.firebase.firestore.FirebaseFirestoreSettings
@@ -108,7 +107,6 @@ val utilModule = module {
     singleOf(::OAuthRedirectHandler)
     singleOf(::AppstorePluginStore) bind PluginStore::class
     single { ConfigPageClosedListener(get<DefaultDestinationPrompter>()::configPageClosed) }
-    singleOf(::WisprFlowAuth)
     single {
         CactusTranscriptionService(
             get(),
@@ -129,9 +127,9 @@ val utilModule = module {
     }
     singleOf(::PlatformSpeechRecognizer)
     single {
-        HybridTranscriptionService(get(), get(), get(), get(), get(), get(), get(), getOrNull<PhoneNetworkMonitor>()?.connection)
+        HybridTranscriptionService(get(), get(), get<OpenAITranscriptionService>(), get(), get(), get(), get(), getOrNull<PhoneNetworkMonitor>()?.connection)
     } binds arrayOf(TranscriptionService::class, LocalTranscriptionService::class)
-    singleOf(::WisprFlowRESTTranscriptionService)
+    singleOf(::OpenAITranscriptionService)
     singleOf(::KirinkiTranscriptionService)
     single<UsersDao> { UsersDaoImpl({ get() }, get(), get(), get(), get()) }
     singleOf(::HealthSyncTracker)

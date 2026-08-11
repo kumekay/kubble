@@ -5,7 +5,6 @@ import CommonRoutes
 import CoreAppVersion
 import NextBugReportContext
 import PlatformUiContext
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -388,8 +387,6 @@ import coreapp.pebble.generated.resources.settings_wifi_only
 import coreapp.pebble.generated.resources.settings_wifi_only_desc
 import coreapp.pebble.generated.resources.settings_year_of_birth
 import coreapp.pebble.generated.resources.settings_year_of_birth_desc
-import coreapp.pebble.generated.resources.wispr_flow_logo_black
-import coreapp.pebble.generated.resources.wispr_flow_logo_white
 import coreapp.util.generated.resources.Res as UtilRes
 import coreapp.util.generated.resources.automatic
 import coreapp.util.generated.resources.permission_description_send_sms
@@ -479,7 +476,6 @@ import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import theme.CoreAppTheme
 import theme.ThemeProvider
-import theme.currentColorScheme
 import kotlin.math.roundToLong
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
@@ -2280,20 +2276,9 @@ fun rememberSettingsItemsState(navBarNav: NavBarNav?, snackbarDisplay: SnackbarD
                     section = Section.Speech,
                     keywords = "",
                     item = {
-                        val logo = if (currentColorScheme().isDark) {
-                            Res.drawable.wispr_flow_logo_white
-                        } else {
-                            Res.drawable.wispr_flow_logo_black
-                        }
                         ListItem(
                             headlineContent = { Text(stringResource(Res.string.settings_cloud_recognition_provider)) },
-                            trailingContent = {
-                                Image(
-                                    painter = painterResource(logo),
-                                    contentDescription = "Wispr Flow",
-                                    modifier = Modifier.height(20.dp),
-                                )
-                            },
+                            trailingContent = { Text("OpenAI") },
                             shadowElevation = ELEVATION,
                         )
                     }
