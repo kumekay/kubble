@@ -1,0 +1,103 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "f68c2dce8dc232b0894547e164ee6de6",
+    "entities": [
+      {
+        "tableName": "battery_stats",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`serial` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, `socPct` REAL, `socPctMin` REAL, `voltageV` REAL, `tteSeconds` INTEGER, `chargeTimeMs` INTEGER, `dischargeTimeMs` INTEGER, `tempC` REAL, `backlightMs` INTEGER, `hrmMs` INTEGER, `vibratorMs` INTEGER, `speakerMs` INTEGER, `bleConnectedMs` INTEGER, `cpuRunningPct` REAL, PRIMARY KEY(`serial`, `timestamp`))",
+        "fields": [
+          {
+            "fieldPath": "serial",
+            "columnName": "serial",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "timestamp",
+            "columnName": "timestamp",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "socPct",
+            "columnName": "socPct",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "socPctMin",
+            "columnName": "socPctMin",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "voltageV",
+            "columnName": "voltageV",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "tteSeconds",
+            "columnName": "tteSeconds",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "chargeTimeMs",
+            "columnName": "chargeTimeMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "dischargeTimeMs",
+            "columnName": "dischargeTimeMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "tempC",
+            "columnName": "tempC",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "backlightMs",
+            "columnName": "backlightMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "hrmMs",
+            "columnName": "hrmMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "vibratorMs",
+            "columnName": "vibratorMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "speakerMs",
+            "columnName": "speakerMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "bleConnectedMs",
+            "columnName": "bleConnectedMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "cpuRunningPct",
+            "columnName": "cpuRunningPct",
+            "affinity": "REAL"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "serial",
+            "timestamp"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'f68c2dce8dc232b0894547e164ee6de6')"
+    ]
+  }
+}

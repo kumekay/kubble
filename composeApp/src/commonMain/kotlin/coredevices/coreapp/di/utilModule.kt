@@ -24,12 +24,15 @@ import coredevices.coreapp.ui.screens.BugReportProcessor
 import coredevices.coreapp.ui.screens.OnboardingViewModel
 import coredevices.coreapp.util.FileLogWriter
 import coredevices.database.CoreDatabase
+import coredevices.database.KubbleDatabase
 import coredevices.database.UserConfigDao
 import coredevices.database.SyncTaskDao
 import coredevices.database.getCoreRoomDatabase
+import coredevices.database.getKubbleRoomDatabase
 import coredevices.firestore.UsersDao
 import coredevices.firestore.UsersDaoImpl
 import coredevices.ring.agent.pebble_plugin.PluginStore
+import coredevices.heartbeat.BatteryStatStore
 import coredevices.util.AppResumed
 import coredevices.util.CoreConfig
 import coredevices.util.CoreConfigFlow
@@ -100,6 +103,9 @@ val utilModule = module {
     single { get<CoreDatabase>().analyticsHeartbeatDao() }
     single { get<CoreDatabase>().syncTaskDao() }
     single { SyncManager(store = get<SyncTaskDao>(), handlers = { getAll<SyncHandler>() }, scheduler = get()) }
+    single { getKubbleRoomDatabase(get()) }
+    single { get<KubbleDatabase>().batteryStatDao() }
+    singleOf(::BatteryStatStore)
     single { UserConfigDao { get() } }
     single { CoreConfigHolder(defaultValue = CoreConfig(), get(), get()) }
     single { CoreConfigFlow(get<CoreConfigHolder>().config) }
