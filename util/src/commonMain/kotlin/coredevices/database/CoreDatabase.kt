@@ -24,8 +24,9 @@ internal const val CORE_DATABASE_FILENAME = "coreapp.db"
         MemfaultChunkEntity::class,
         AnalyticsHeartbeatEntity::class,
         SyncTaskEntity::class,
+        BatteryStatEntity::class,
     ],
-    version = 11,
+    version = 13,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
         AutoMigration(from = 2, to = 3),
@@ -37,6 +38,8 @@ internal const val CORE_DATABASE_FILENAME = "coreapp.db"
         AutoMigration(from = 8, to = 9),
         AutoMigration(from = 9, to = 10),
         AutoMigration(from = 10, to = 11),
+        // The fork used versions 10 to 12 for battery_stats before it moved onto upstream 11.
+        AutoMigration(from = 11, to = 13),
     ],
     exportSchema = true,
 )
@@ -51,6 +54,7 @@ abstract class CoreDatabase : RoomDatabase() {
     abstract fun memfaultChunkDao(): MemfaultChunkDao
     abstract fun analyticsHeartbeatDao(): AnalyticsHeartbeatDao
     abstract fun syncTaskDao(): SyncTaskDao
+    abstract fun batteryStatDao(): BatteryStatDao
 }
 
 @Suppress("NO_ACTUAL_FOR_EXPECT")

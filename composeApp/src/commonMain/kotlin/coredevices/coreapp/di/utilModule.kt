@@ -30,6 +30,7 @@ import coredevices.database.getCoreRoomDatabase
 import coredevices.firestore.UsersDao
 import coredevices.firestore.UsersDaoImpl
 import coredevices.ring.agent.pebble_plugin.PluginStore
+import coredevices.heartbeat.BatteryStatStore
 import coredevices.util.AppResumed
 import coredevices.util.CoreConfig
 import coredevices.util.CoreConfigFlow
@@ -100,6 +101,8 @@ val utilModule = module {
     single { get<CoreDatabase>().analyticsHeartbeatDao() }
     single { get<CoreDatabase>().syncTaskDao() }
     single { SyncManager(store = get<SyncTaskDao>(), handlers = { getAll<SyncHandler>() }, scheduler = get()) }
+    single { get<CoreDatabase>().batteryStatDao() }
+    singleOf(::BatteryStatStore)
     single { UserConfigDao { get() } }
     single { CoreConfigHolder(defaultValue = CoreConfig(), get(), get()) }
     single { CoreConfigFlow(get<CoreConfigHolder>().config) }
