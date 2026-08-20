@@ -7,7 +7,10 @@ import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.RoomDatabaseConstructor
 import androidx.room.TypeConverters
+import androidx.room.migration.Migration
+import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import androidx.sqlite.execSQL
 import io.rebble.libpebblecommon.database.RoomTypeConverters
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -26,7 +29,7 @@ internal const val CORE_DATABASE_FILENAME = "coreapp.db"
         SyncTaskEntity::class,
         BatteryStatEntity::class,
     ],
-    version = 13,
+    version = 14,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
         AutoMigration(from = 2, to = 3),
@@ -40,6 +43,7 @@ internal const val CORE_DATABASE_FILENAME = "coreapp.db"
         AutoMigration(from = 10, to = 11),
         // The fork used versions 10 to 12 for battery_stats before it moved onto upstream 11.
         AutoMigration(from = 11, to = 13),
+        AutoMigration(from = 13, to = 14),
     ],
     exportSchema = true,
 )
@@ -64,7 +68,7 @@ expect object CoreDatabaseConstructor : RoomDatabaseConstructor<CoreDatabase> {
 
 fun getCoreRoomDatabase(ctx: PlatformContext): CoreDatabase {
     return getCoreDatabaseBuilder(ctx)
-        //.addMigrations()
+        .addMigrations(MigrateFork12To14)
         .fallbackToDestructiveMigrationOnDowngrade(dropAllTables = true)
         // V7 required a full re-create.
 //        .fallbackToDestructiveMigrationFrom(dropAllTables = true, 1)
@@ -74,3 +78,13 @@ fun getCoreRoomDatabase(ctx: PlatformContext): CoreDatabase {
 }
 
 internal expect fun getCoreDatabaseBuilder(ctx: PlatformContext): RoomDatabase.Builder<CoreDatabase>
+
+/** Version 12 was the fork schema before it moved onto upstream 11. This adds what upstream 10 and 11 added. */
+internal object MigrateFork12To14 : Migration(12, 14) {
+    override fun migrate(connection: SQLiteConnection) {
+        connection.execSQL("CREATE TABLE IF NOT EXISTS `sync_tasks` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `type` TEXT NOT NULL, `payload` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `attempts` INTEGER NOT NULL, `lastAttemptAt` INTEGER, `status` TEXT NOT NULL, `lastError` TEXT, `dedupeKey` TEXT)")
+        connection.execSQL("CREATE INDEX IF NOT EXISTS `index_sync_tasks_status` ON `sync_tasks` (`status`)")
+        connection.execSQL("CREATE INDEX IF NOT EXISTS `index_sync_tasks_type_dedupeKey` ON `sync_tasks` (`type`, `dedupeKey`)")
+        connection.execSQL("ALTER TABLE `WeatherLocationEntity` ADD COLUMN `manual` INTEGER NOT NULL DEFAULT 0")
+    }
+}
