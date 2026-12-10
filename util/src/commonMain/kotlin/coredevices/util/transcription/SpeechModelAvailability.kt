@@ -68,14 +68,14 @@ fun platformModelDialogMessage(
     val language = spokenLanguageLabel(spokenLanguage)
     return when {
         download.inProgress || availability == SpeechModelAvailability.Downloading ->
-            "iOS is downloading the speech model for $language. Ensure your connection is stable and isn't metered."
+            "The speech model for $language is downloading. Ensure your connection is stable and isn't metered."
         download is ModelDownloadStatus.Failed ->
             "The speech model download for $language failed (${download.errorMessage}). " +
                 "Data charges may apply, Wi-Fi is recommended."
         availability == SpeechModelAvailability.Installed ->
             "The speech model for $language is downloaded."
         else ->
-            "To use iOS speech recognition for $language, iOS needs to download a speech model " +
-                "first. Data charges may apply, Wi-Fi is recommended."
+            "To use on-device speech recognition for $language, the phone needs to download a speech " +
+                "model first. Data charges may apply, Wi-Fi is recommended."
     }
 }

@@ -35,6 +35,7 @@ class AndroidPermissionRequester(
             Permission.ReadNotifications -> requestNotificationAccess(uiContext.activity)
             Permission.SetAlarms -> requestAlarmPermission(uiContext.activity)
             Permission.BatteryOptimization -> requestBatteryOptimizationDisable(uiContext.activity)
+            Permission.SpeechRecognizer -> PermissionResult.Granted
             else -> requestAndroidRuntimePermissions(
                 permission,
                 uiContext.activity,
@@ -205,7 +206,7 @@ private fun Permission.asAndroidPermissions(): List<String> = when (this) {
     Permission.ReadPhoneState -> listOf(Manifest.permission.READ_PHONE_STATE)
     Permission.ReadNotifications -> throw IllegalArgumentException("Shouldn't be calling this")
     Permission.RecordAudio -> listOf(Manifest.permission.RECORD_AUDIO)
-    Permission.SpeechRecognizer -> throw IllegalArgumentException("SpeechRecognizer not needed on Android")
+    Permission.SpeechRecognizer -> emptyList()
     Permission.ExternalStorage -> if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q && CommonBuildKonfig.QA) {
         listOf(
             Manifest.permission.WRITE_EXTERNAL_STORAGE,
