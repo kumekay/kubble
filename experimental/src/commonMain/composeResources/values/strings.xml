@@ -758,7 +758,7 @@
     <string name="settings_encryption_restore">Restore</string>
 
     <!-- Speech -->
-    <string name="settings_speech_engine_platform">iOS Speech Recognition</string>
+    <string name="settings_speech_engine_platform">System (On-Device)</string>
     <string name="settings_speech_engine_remote_only">Cloud only</string>
     <string name="settings_speech_engine_remote_first">Cloud, with local fallback (Recommended)</string>
     <string name="settings_speech_engine_local_first">Local, cloud fallback</string>

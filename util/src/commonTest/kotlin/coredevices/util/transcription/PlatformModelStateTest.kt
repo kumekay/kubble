@@ -41,7 +41,7 @@ class PlatformModelStateTest {
         assertTrue("downloading" in waiting && "Dutch" in waiting)
         assertTrue("downloading" in platformModelDialogMessage("nl", SpeechModelAvailability.NotDownloaded, scheduled))
         val prompt = platformModelDialogMessage("nl", SpeechModelAvailability.NotDownloaded, idle)
-        assertTrue(prompt.startsWith("To use iOS speech recognition for Dutch"))
+        assertTrue(prompt.startsWith("To use on-device speech recognition for Dutch"))
         assertTrue("offline" in platformModelDialogMessage(null, SpeechModelAvailability.NotDownloaded, failed))
         assertEquals("The speech model for Dutch is downloaded.", platformModelDialogMessage("nl", SpeechModelAvailability.Installed, idle))
     }
